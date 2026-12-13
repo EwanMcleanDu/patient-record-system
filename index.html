@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patients | Patient Record System</title>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="brand">
+                <svg class="brand-logo" width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#FFFFFF"></rect><path d="M15 9h6v6h6v6h-6v6h-6v-6H9v-6h6z" fill="#0E4F55"></path></svg>
+                <p class="brand-name">Patient Record System</p>
+                <span class="demo-tag">Demo: fictional patients only</span>
+            </div>
+            <p class="header-count" id="headerCount"></p>
+        </div>
+        <nav class="main-nav" aria-label="Main">
+            <ul>
+                <li><a href="index.html" aria-current="page">Patients</a></li>
+                <li><a href="html/patient-form.html">Add patient</a></li>
+                <li><a href="html/statistics.html">Statistics</a></li>
+                <li><a href="html/help.html">Help</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main" class="page" tabindex="-1">
+        <div class="page-top">
+            <div id="statusMessage" class="status" role="status"></div>
+            <div class="page-heading">
+                <div>
+                    <h1>Patients</h1>
+                    <p class="page-intro" id="resultsCount" aria-live="polite"></p>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
