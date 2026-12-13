@@ -95,3 +95,89 @@ h3 {
     top: 12px;
 }
 
+/* ---------- Header and main navigation ---------- */
+.site-header {
+    background: var(--teal-dark);
+    color: #FFFFFF;
+}
+
+/* The blue ring is hard to see on teal, so use yellow in the header */
+.site-header :focus-visible {
+    outline-color: #FFD34D;
+}
+
+.header-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 18px 32px 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.brand {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+}
+
+.brand-name {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.demo-tag {
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--yellow-light);
+    color: var(--yellow-text);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.header-count {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.main-nav {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 16px 32px 0;
+}
+
+.main-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.main-nav a {
+    display: block;
+    padding: 12px 20px;
+    border-radius: 8px 8px 0 0;
+    color: #FFFFFF;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.main-nav a:hover {
+    background: var(--teal-darker);
+    color: #FFFFFF;
+}
+
+/* The link for the page you're on looks like a tab joined to the page */
+.main-nav a[aria-current="page"] {
+    background: var(--background);
+    color: var(--teal-dark);
+    font-weight: 700;
+}
+
