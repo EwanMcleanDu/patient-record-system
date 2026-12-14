@@ -268,3 +268,62 @@ h3 {
     margin: 0;
 }
 
+/* phones and small screens */
+@media (max-width: 699px) {
+    .header-inner {
+        padding: 14px 16px 0;
+    }
+
+    .main-nav {
+        padding: 12px 16px 0;
+    }
+
+    .page {
+        padding: 16px 16px 32px;
+    }
+
+    .card {
+        padding: 16px;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    .site-footer {
+        padding: 0 16px 24px;
+    }
+}
+
+/* under 480px the nav goes into a 2x2 grid */
+@media (max-width: 479px) {
+    .brand-name {
+        font-size: 20px;
+    }
+
+    .main-nav {
+        padding-bottom: 14px;
+    }
+
+    .main-nav ul {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .main-nav a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 8px;
+        border: 1.5px solid #7FB3B5;
+        border-radius: 8px;
+    }
+
+    .main-nav a[aria-current="page"] {
+        background: #FFFFFF;
+        border-color: #FFFFFF;
+    }
+}
+
