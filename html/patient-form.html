@@ -66,6 +66,33 @@
                     </div>
                 </fieldset>
 
+                <div class="field-row">
+                    <div class="field" id="heightField">
+                        <label for="height">Height (cm)</label>
+                        <input id="height" name="height" type="text" inputmode="decimal" aria-describedby="heightError">
+                    </div>
+                    <div class="field" id="weightField">
+                        <label for="weight">Weight (kg)</label>
+                        <input id="weight" name="weight" type="text" inputmode="decimal" aria-describedby="weightError">
+                    </div>
+                </div>
+
+                <div class="field" id="mobileField">
+                    <label for="mobile">Mobile number</label>
+                    <p class="hint" id="mobileHint">11 digits starting 07, for example 07700 900123</p>
+                    <input id="mobile" name="mobile" type="tel" autocomplete="tel" aria-describedby="mobileHint mobileError">
+                </div>
+
+                <div class="field" id="emailField">
+                    <label for="email">Email address</label>
+                    <input id="email" name="email" type="email" autocomplete="email" spellcheck="false" aria-describedby="emailError">
+                </div>
+
+                <div class="field">
+                    <label for="healthInfo">Health information (optional)</label>
+                    <textarea id="healthInfo" name="healthInfo" rows="4"></textarea>
+                </div>
+
                 <div class="form-actions">
                     <button type="submit" class="button" id="saveButton">Add patient</button>
                     <a class="button button-secondary" id="cancelLink" href="../index.html">Cancel</a>
