@@ -6,6 +6,11 @@
     <title>Add patient | Patient Record System</title>
     <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../css/style.css">
+    <script src="../scripts/storage.js" defer></script>
+    <script src="../scripts/records.js" defer></script>
+    <script src="../scripts/calculations.js" defer></script>
+    <script src="../scripts/display.js" defer></script>
+    <script src="../scripts/patient-form-page.js" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to main content</a>
@@ -34,6 +39,9 @@
         <section class="card" id="formCard" aria-labelledby="formHeading">
             <h1 id="formHeading">Add patient</h1>
             <p class="page-intro">All fields are required except health information.</p>
+            <p class="note form-note" id="idNote">This patient will be given ID <strong id="nextId"></strong> when saved.</p>
+
+            <div id="statusMessage" class="status" role="status"></div>
             <form id="patientForm" class="patient-form" novalidate>
                 <div class="field-row">
                     <div class="field" id="firstNameField">

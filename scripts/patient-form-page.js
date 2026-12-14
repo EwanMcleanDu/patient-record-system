@@ -1,0 +1,103 @@
+/* patient-form-page - add and edit patient page */
+
+// elements on this page
+const formCard = document.getElementById("formCard");
+const formHeading = document.getElementById("formHeading");
+const editLabel = document.getElementById("editLabel");
+const idNote = document.getElementById("idNote");
+const notFoundBox = document.getElementById("notFound");
+const notFoundMessage = document.getElementById("notFoundMessage");
+const patientForm = document.getElementById("patientForm");
+const firstNameInput = document.getElementById("firstName");
+const lastNameInput = document.getElementById("lastName");
+const dateOfBirthInput = document.getElementById("dateOfBirth");
+const sexFemaleInput = document.getElementById("sexFemale");
+const sexMaleInput = document.getElementById("sexMale");
+const heightInput = document.getElementById("height");
+const weightInput = document.getElementById("weight");
+const mobileInput = document.getElementById("mobile");
+const emailInput = document.getElementById("email");
+const healthInfoInput = document.getElementById("healthInfo");
+const nextIdText = document.getElementById("nextId");
+const saveButton = document.getElementById("saveButton");
+const cancelLink = document.getElementById("cancelLink");
+const errorSummary = document.getElementById("errorSummary");
+const errorSummaryHeading = document.getElementById("errorSummaryHeading");
+const errorSummaryList = document.getElementById("errorSummaryList");
+
+
+// state, loaded from storage
+const savedData = loadPatientsFromLocalStorage();
+let patients = savedData.patients;
+let nextPatientNumber = savedData.nextPatientNumber;
+
+// null when adding, or the id being edited
+const editingPatientId = getPatientIdFromAddress();
+
+/** returns "Female" or "Male" depending on which radio is ticked, "" if neither */
+function getSelectedSex() {
+    const checkedOption = document.querySelector('input[name="sex"]:checked');
+
+    if (checkedOption === null) {
+        return "";
+    }
+    return checkedOption.value;
+}
+
+/** reads all the fields into one object, trimmed */
+function readFormValues() {
+    return {
+        firstName: firstNameInput.value.trim(),
+        lastName: lastNameInput.value.trim(),
+        dateOfBirth: dateOfBirthInput.value.trim(),
+        height: heightInput.value.trim(),
+        weight: weightInput.value.trim(),
+        sex: getSelectedSex(),
+        mobile: mobileInput.value.trim(),
+        email: emailInput.value.trim(),
+        healthInfo: healthInfoInput.value.trim()
+    };
+}
+
+/** adds a new patient and only accepts it if the save worked, then goes to their page */
+function addPatient(formValues) {
+    // 1. make the new patient and a new list
+    const newPatient = createPatient(formValues, nextPatientNumber, new Date());
+    const proposedPatients = addPatientToList(patients, newPatient);
+    const proposedNextNumber = nextPatientNumber + 1;
+
+    // 2. save the list and counter
+    const saved = savePatientsToLocalStorage(proposedPatients, proposedNextNumber);
+
+    // 3. only accept it if it saved
+    if (saved) {
+        patients = proposedPatients;
+        nextPatientNumber = proposedNextNumber;
+        saveStatusMessage(`Patient ${newPatient.patientId} (${newPatient.firstName} ${newPatient.lastName}) added.`, "success");
+        window.location.href = "../index.html";
+    }
+}
+
+/** runs on submit, validates first and stops if anything's wrong */
+function handleFormSubmit(event) {
+    // stop the form reloading the page
+    event.preventDefault();
+
+    const formValues = readFormValues();
+
+
+    if (editingPatientId === null) {
+        addPatient(formValues);
+    }
+}
+
+// start up
+updateHeaderCount(patients.length);
+
+if (editingPatientId === null) {
+    nextIdText.textContent = createPatientId(nextPatientNumber);
+}
+
+patientForm.addEventListener("submit", function (event) {
+    handleFormSubmit(event);
+});
