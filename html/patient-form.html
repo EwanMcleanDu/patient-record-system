@@ -34,6 +34,43 @@
         <section class="card" id="formCard" aria-labelledby="formHeading">
             <h1 id="formHeading">Add patient</h1>
             <p class="page-intro">All fields are required except health information.</p>
+            <form id="patientForm" class="patient-form" novalidate>
+                <div class="field-row">
+                    <div class="field" id="firstNameField">
+                        <label for="firstName">First name</label>
+                        <input id="firstName" name="firstName" type="text" autocomplete="given-name" aria-describedby="firstNameError">
+                    </div>
+                    <div class="field" id="lastNameField">
+                        <label for="lastName">Last name</label>
+                        <input id="lastName" name="lastName" type="text" autocomplete="family-name" aria-describedby="lastNameError">
+                    </div>
+                </div>
+
+                <div class="field" id="dateOfBirthField">
+                    <label for="dateOfBirth">Date of birth</label>
+                    <p class="hint" id="dateOfBirthHint">Age is worked out for you.</p>
+                    <input id="dateOfBirth" name="dateOfBirth" type="date" aria-describedby="dateOfBirthHint dateOfBirthError">
+                </div>
+
+                <fieldset class="field" id="sexField">
+                    <legend>Sex</legend>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input id="sexFemale" type="radio" name="sex" value="Female" aria-describedby="sexError">
+                            Female
+                        </label>
+                        <label class="radio-option">
+                            <input id="sexMale" type="radio" name="sex" value="Male" aria-describedby="sexError">
+                            Male
+                        </label>
+                    </div>
+                </fieldset>
+
+                <div class="form-actions">
+                    <button type="submit" class="button" id="saveButton">Add patient</button>
+                    <a class="button button-secondary" id="cancelLink" href="../index.html">Cancel</a>
+                </div>
+            </form>
         </section>
     </main>
 
