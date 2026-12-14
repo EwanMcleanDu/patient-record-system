@@ -4,6 +4,10 @@
 // so they always get saved together
 const storageKey = "patientRecordSystem";
 
+
+// sessionStorage key for the message to show on the next page
+const messageKey = "statusMessage";
+
 /**
  * Loads the patients and id counter from local storage.
  * Returns { status, nextPatientNumber, patients }, status says what happened.
@@ -61,3 +65,29 @@ function savePatientsToLocalStorage(patientList, nextPatientNumber) {
     }
 }
 
+/** keeps a message in sessionStorage so the next page can show it */
+function saveStatusMessage(text, type) {
+    const message = { text: text, type: type };
+
+    try {
+        sessionStorage.setItem(messageKey, JSON.stringify(message));
+    } catch (error) {
+        // nothing else to do, it already saved
+    }
+}
+
+/** gets the waiting message and removes it so it only shows once */
+function takeStatusMessage() {
+    try {
+        const storedText = sessionStorage.getItem(messageKey);
+
+        if (storedText === null) {
+            return null;
+        }
+
+        sessionStorage.removeItem(messageKey);
+        return JSON.parse(storedText);
+    } catch (error) {
+        return null;
+    }
+}
