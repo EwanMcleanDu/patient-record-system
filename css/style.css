@@ -320,6 +320,40 @@ h3 {
     color: #FFFFFF;
 }
 
+/* status messages */
+/* status box is always on the page so screen readers pick up changes, but it takes no space when empty */
+.page-top {
+    display: block;
+}
+
+.status {
+    margin: 0;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.status:not(:empty) {
+    margin-bottom: 16px;
+    padding: 12px 16px;
+    border: 1px solid;
+}
+
+.status-success {
+    background: var(--green-light);
+    border-color: #A6E3BD;
+    color: var(--green-text);
+}
+
+.status-success::before {
+    content: "\2713  ";
+}
+
+.status-error {
+    background: var(--red-light);
+    border-color: #F5C2BC;
+    color: var(--red-dark);
+}
+
 /* forms */
 .form-note {
     display: inline-block;
