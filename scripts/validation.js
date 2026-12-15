@@ -71,6 +71,16 @@ function validateDateOfBirth(value, today) {
     return "";
 }
 
+/** sex, has to be one of the two options in the brief */
+function validateSex(value) {
+    const validSex = value === "Female" || value === "Male";
+
+    if (!validSex) {
+        return "Select female or male.";
+    }
+    return "";
+}
+
 /**
  * Runs all the checks, returns an array of problems { field, message }.
  * Empty array means the form is valid. Health info isn't checked, it's optional
@@ -80,6 +90,7 @@ function validatePatient(formValues, today) {
         { field: "firstName", message: validateName(formValues.firstName, "First name", 2, 20) },
         { field: "lastName", message: validateName(formValues.lastName, "Last name", 2, 30) },
         { field: "dateOfBirth", message: validateDateOfBirth(formValues.dateOfBirth, today) },
+        { field: "sex", message: validateSex(formValues.sex) },
     ];
 
     // only keep the checks that found a problem
