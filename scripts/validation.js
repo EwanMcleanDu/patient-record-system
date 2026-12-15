@@ -102,6 +102,34 @@ function validateSex(value) {
     return "";
 }
 
+/** mobile, spaces removed first then exactly 11 digits starting 07 */
+function validateMobile(value) {
+    const digits = cleanMobileNumber(value);
+    const validLength = digits.length === 11;
+    const validStart = digits.slice(0, 2) === "07";
+
+    if (digits === "") {
+        return "Enter a mobile number.";
+    }
+
+    // every character has to be 0 to 9
+    for (const character of digits) {
+        if (character < "0" || character > "9") {
+            return "Mobile number can only contain digits and spaces.";
+        }
+    }
+
+    if (!validLength) {
+        return `Mobile must be 11 digits starting 07. This one has ${digits.length}.`;
+    }
+
+    if (!validStart) {
+        return "Mobile must start with 07.";
+    }
+
+    return "";
+}
+
 /**
  * Runs all the checks, returns an array of problems { field, message }.
  * Empty array means the form is valid. Health info isn't checked, it's optional
@@ -114,6 +142,7 @@ function validatePatient(formValues, today) {
         { field: "sex", message: validateSex(formValues.sex) },
         { field: "height", message: validateMeasurement(formValues.height, "Height", 30, 200, "cm") },
         { field: "weight", message: validateMeasurement(formValues.weight, "Weight", 1, 200, "kg") },
+        { field: "mobile", message: validateMobile(formValues.mobile) },
     ];
 
     // only keep the checks that found a problem
