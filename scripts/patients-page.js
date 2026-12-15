@@ -61,6 +61,8 @@ function displayPatients(visiblePatients, today) {
 
     const noPatientsSaved = patients.length === 0;
 
+    patientTable.hidden = visiblePatients.length === 0;
+    emptyMessage.hidden = !noPatientsSaved;
 
     if (noPatientsSaved) {
         resultsCount.textContent = "No patients stored yet";
