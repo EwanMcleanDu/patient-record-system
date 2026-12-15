@@ -1,5 +1,7 @@
 /* display - helpers for showing things on the page */
 
+const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
+                    "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 /**
  * Shows a message in the status bar, type is "success" or "error".
@@ -32,6 +34,15 @@ function updateHeaderCount(count) {
     } else {
         headerCount.textContent = `${count} patients stored`;
     }
+}
+
+/** turns "1968-04-12" into "12 Apr 1968" */
+function formatDate(isoDate) {
+    const parts = isoDate.split("-");
+    const year = parts[0];
+    const month = Number(parts[1]);
+    const day = Number(parts[2]);
+    return `${day} ${monthNames[month - 1]} ${year}`;
 }
 
 

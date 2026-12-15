@@ -6,6 +6,11 @@
     <title>Patients | Patient Record System</title>
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="css/style.css">
+    <script src="scripts/storage.js" defer></script>
+    <script src="scripts/records.js" defer></script>
+    <script src="scripts/calculations.js" defer></script>
+    <script src="scripts/display.js" defer></script>
+    <script src="scripts/patients-page.js" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to main content</a>
@@ -40,6 +45,23 @@
                 <a class="button" href="html/patient-form.html">Add patient</a>
             </div>
         </div>
+        <section class="card table-card" aria-labelledby="tableCaption">
+            <div class="table-wrapper">
+                <table id="patientTable" class="patient-table">
+                    <caption id="tableCaption">Patients</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">ID</th>
+                            <th scope="col">Name</th>
+                            <th scope="col">Date of birth</th>
+                            <th scope="col">Age</th>
+                            <th scope="col">Sex</th>
+                        </tr>
+                    </thead>
+                    <tbody id="patientTableBody"></tbody>
+                </table>
+            </div>
+        </section>
     </main>
 
 
