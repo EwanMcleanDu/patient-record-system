@@ -71,6 +71,27 @@ function validateDateOfBirth(value, today) {
     return "";
 }
 
+/** height or weight, required, a number and inside the range, decimals are fine */
+function validateMeasurement(value, fieldLabel, min, max, unit) {
+    const number = Number(value);
+    const validNumber = !Number.isNaN(number);
+    const validRange = number >= min && number <= max;
+
+    if (value === "") {
+        return `Enter a ${fieldLabel.toLowerCase()}.`;
+    }
+
+    if (!validNumber) {
+        return `${fieldLabel} must be a number in ${unit}.`;
+    }
+
+    if (!validRange) {
+        return `${fieldLabel} must be between ${min} and ${max} ${unit}.`;
+    }
+
+    return "";
+}
+
 /** sex, has to be one of the two options in the brief */
 function validateSex(value) {
     const validSex = value === "Female" || value === "Male";
@@ -91,6 +112,8 @@ function validatePatient(formValues, today) {
         { field: "lastName", message: validateName(formValues.lastName, "Last name", 2, 30) },
         { field: "dateOfBirth", message: validateDateOfBirth(formValues.dateOfBirth, today) },
         { field: "sex", message: validateSex(formValues.sex) },
+        { field: "height", message: validateMeasurement(formValues.height, "Height", 30, 200, "cm") },
+        { field: "weight", message: validateMeasurement(formValues.weight, "Weight", 1, 200, "kg") },
     ];
 
     // only keep the checks that found a problem
