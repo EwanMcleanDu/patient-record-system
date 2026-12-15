@@ -25,6 +25,8 @@ const errorSummary = document.getElementById("errorSummary");
 const errorSummaryHeading = document.getElementById("errorSummaryHeading");
 const errorSummaryList = document.getElementById("errorSummaryList");
 
+// fields that get validated, each has a "<name>Field" and "<name>Error" id in the html
+const checkedFields = ["firstName", "lastName", "dateOfBirth", "sex", "height", "weight", "mobile", "email"];
 
 // state, loaded from storage
 const savedData = loadPatientsFromLocalStorage();
@@ -59,6 +61,51 @@ function readFormValues() {
     };
 }
 
+/** hides all the error messages, red borders and the summary */
+function clearFieldErrors() {
+    for (const fieldName of checkedFields) {
+        const field = document.getElementById(`${fieldName}Field`);
+        const errorMessage = document.getElementById(`${fieldName}Error`);
+
+        field.className = "field";
+        errorMessage.textContent = "";
+        errorMessage.hidden = true;
+
+        const inputs = field.querySelectorAll("input");
+        for (const input of inputs) {
+            input.removeAttribute("aria-invalid");
+        }
+    }
+
+}
+
+/**
+ * Shows each problem by its field and a summary at the top with links to them.
+ * Focus goes to the summary so keyboard and screen reader users know
+ */
+function showFieldErrors(errors) {
+    clearFieldErrors();
+
+    for (const error of errors) {
+        const field = document.getElementById(`${error.field}Field`);
+        const errorMessage = document.getElementById(`${error.field}Error`);
+        const inputs = field.querySelectorAll("input");
+        const firstInput = inputs[0];
+
+        // show the message by the field and give it a red border
+        field.className = "field field-error";
+        errorMessage.textContent = error.message;
+        errorMessage.hidden = false;
+
+        // tell screen readers it has a problem
+        for (const input of inputs) {
+            input.setAttribute("aria-invalid", "true");
+        }
+
+    }
+
+}
+
 /** adds a new patient and only accepts it if the save worked, then goes to their page */
 function addPatient(formValues) {
     // 1. make the new patient and a new list
@@ -85,6 +132,16 @@ function handleFormSubmit(event) {
 
     const formValues = readFormValues();
 
+    // validate before creating anything
+    const errors = validatePatient(formValues, new Date());
+    const formIsValid = errors.length === 0;
+
+    if (!formIsValid) {
+        showFieldErrors(errors);
+        return;   // stop here, nothing created or saved
+    }
+
+    clearFieldErrors();
 
     if (editingPatientId === null) {
         addPatient(formValues);

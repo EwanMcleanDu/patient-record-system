@@ -9,6 +9,7 @@
     <script src="../scripts/storage.js" defer></script>
     <script src="../scripts/records.js" defer></script>
     <script src="../scripts/calculations.js" defer></script>
+    <script src="../scripts/validation.js" defer></script>
     <script src="../scripts/display.js" defer></script>
     <script src="../scripts/patient-form-page.js" defer></script>
 </head>
@@ -46,10 +47,12 @@
                 <div class="field-row">
                     <div class="field" id="firstNameField">
                         <label for="firstName">First name</label>
+                        <p class="error-message" id="firstNameError" hidden></p>
                         <input id="firstName" name="firstName" type="text" autocomplete="given-name" aria-describedby="firstNameError">
                     </div>
                     <div class="field" id="lastNameField">
                         <label for="lastName">Last name</label>
+                        <p class="error-message" id="lastNameError" hidden></p>
                         <input id="lastName" name="lastName" type="text" autocomplete="family-name" aria-describedby="lastNameError">
                     </div>
                 </div>
@@ -57,11 +60,13 @@
                 <div class="field" id="dateOfBirthField">
                     <label for="dateOfBirth">Date of birth</label>
                     <p class="hint" id="dateOfBirthHint">Age is worked out for you.</p>
+                    <p class="error-message" id="dateOfBirthError" hidden></p>
                     <input id="dateOfBirth" name="dateOfBirth" type="date" aria-describedby="dateOfBirthHint dateOfBirthError">
                 </div>
 
                 <fieldset class="field" id="sexField">
                     <legend>Sex</legend>
+                    <p class="error-message" id="sexError" hidden></p>
                     <div class="radio-group">
                         <label class="radio-option">
                             <input id="sexFemale" type="radio" name="sex" value="Female" aria-describedby="sexError">
@@ -77,10 +82,12 @@
                 <div class="field-row">
                     <div class="field" id="heightField">
                         <label for="height">Height (cm)</label>
+                        <p class="error-message" id="heightError" hidden></p>
                         <input id="height" name="height" type="text" inputmode="decimal" aria-describedby="heightError">
                     </div>
                     <div class="field" id="weightField">
                         <label for="weight">Weight (kg)</label>
+                        <p class="error-message" id="weightError" hidden></p>
                         <input id="weight" name="weight" type="text" inputmode="decimal" aria-describedby="weightError">
                     </div>
                 </div>
@@ -88,11 +95,13 @@
                 <div class="field" id="mobileField">
                     <label for="mobile">Mobile number</label>
                     <p class="hint" id="mobileHint">11 digits starting 07, for example 07700 900123</p>
+                    <p class="error-message" id="mobileError" hidden></p>
                     <input id="mobile" name="mobile" type="tel" autocomplete="tel" aria-describedby="mobileHint mobileError">
                 </div>
 
                 <div class="field" id="emailField">
                     <label for="email">Email address</label>
+                    <p class="error-message" id="emailError" hidden></p>
                     <input id="email" name="email" type="email" autocomplete="email" spellcheck="false" aria-describedby="emailError">
                 </div>
 

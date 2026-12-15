@@ -460,6 +460,54 @@ textarea {
     border-top: 1px solid #E6EAEE;
 }
 
+/* validation errors */
+.error-summary {
+    margin-bottom: 20px;
+    padding: 16px 18px;
+    border: 3px solid var(--red);
+    border-radius: 10px;
+    background: var(--red-light);
+}
+
+.error-summary h2 {
+    margin: 0 0 8px;
+    font-size: 18px;
+    color: var(--red-dark);
+}
+
+.error-summary ul {
+    margin: 0;
+    padding-left: 22px;
+    font-weight: 600;
+}
+
+.error-summary a {
+    color: var(--red);
+}
+
+.error-summary p {
+    margin: 10px 0 0;
+}
+
+.error-message {
+    margin: 0 0 6px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--red);
+}
+
+.field-error input[type="text"],
+.field-error input[type="date"],
+.field-error input[type="tel"],
+.field-error input[type="email"],
+.field-error textarea {
+    border: 2.5px solid var(--red);
+}
+
+.field-error .radio-option {
+    border-color: var(--red);
+}
+
 /* patient table */
 .table-card {
     padding: 0;
