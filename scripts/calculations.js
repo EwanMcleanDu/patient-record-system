@@ -34,3 +34,29 @@ function calculateAge(dateOfBirth, today) {
     return age;
 }
 
+
+/**
+ * bmi = weight in kg divided by height in metres squared.
+ * not rounded here, only when it's shown (formatBmi in display.js)
+ */
+function calculateBmi(heightCm, weightKg) {
+    const heightM = heightCm / 100;
+    return weightKg / (heightM * heightM);
+}
+
+/**
+ * Gets the bmi category from the brief, checked in order.
+ * Uses < 25 and < 30 so something like 24.95 still gets a category
+ */
+function getBmiCategory(bmi) {
+    if (bmi < 18.5) {
+        return "Underweight";
+    } else if (bmi < 25) {
+        return "Normal";
+    } else if (bmi < 30) {
+        return "Overweight";
+    } else {
+        return "Obese";
+    }
+}
+
