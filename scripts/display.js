@@ -46,6 +46,19 @@ function formatDate(isoDate) {
 }
 
 
+/** rounds bmi to 1 decimal place for showing only, 26.6299 gives "26.6" */
+function formatBmi(bmi) {
+    return bmi.toFixed(1);
+}
+
+/** bmi category badge, has the word as well as the colour */
+function createBmiBadge(category) {
+    const badge = document.createElement("span");
+    badge.className = `badge badge-${category.toLowerCase()}`;
+    badge.textContent = category;
+    return badge;
+}
+
 /** gets the id from the address, patient.html?id=P0004 gives "P0004" (null if there isn't one) */
 function getPatientIdFromAddress() {
     const addressParameters = new URLSearchParams(window.location.search);

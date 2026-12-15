@@ -36,6 +36,8 @@ function addCell(row, text) {
 /** builds a table row for one patient, with age, bmi and category worked out */
 function createPatientRow(patient, today) {
     const fullName = `${patient.firstName} ${patient.lastName}`;
+    const bmi = calculateBmi(patient.heightCm, patient.weightKg);
+    const category = getBmiCategory(bmi);
 
     const row = document.createElement("tr");
 
@@ -46,6 +48,10 @@ function createPatientRow(patient, today) {
     addCell(row, formatDate(patient.dateOfBirth));
     addCell(row, calculateAge(patient.dateOfBirth, today));
     addCell(row, patient.sex);
+    addCell(row, formatBmi(bmi));
+
+    const categoryCell = addCell(row, "");
+    categoryCell.appendChild(createBmiBadge(category));
 
     return row;
 }

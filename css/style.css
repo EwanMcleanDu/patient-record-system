@@ -516,6 +516,36 @@ textarea {
     font-weight: 600;
 }
 
+/* bmi badges */
+.badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.badge-underweight {
+    background: #E8F0FE;
+    color: #1E4BB8;
+}
+
+.badge-normal {
+    background: #E7F6EC;
+    color: #0B5D29;
+}
+
+.badge-overweight {
+    background: #FFF4E0;
+    color: #7A4200;
+}
+
+.badge-obese {
+    background: #FDECEC;
+    color: #9A1419;
+}
+
 /* footer */
 .site-footer {
     max-width: 1280px;
