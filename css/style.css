@@ -460,6 +460,62 @@ textarea {
     border-top: 1px solid #E6EAEE;
 }
 
+/* patient table */
+.table-card {
+    padding: 0;
+    overflow: hidden;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+.patient-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+}
+
+.patient-table caption {
+    padding: 16px 20px 12px;
+    text-align: left;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.patient-table th,
+.patient-table td {
+    padding: 10px 16px;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.patient-table thead {
+    background: #F7F9FA;
+}
+
+.patient-table tr {
+    border-top: 1px solid #E6EAEE;
+}
+
+.cell-id {
+    font-weight: 700;
+}
+
+.cell-actions {
+    white-space: nowrap;
+}
+
+.cell-actions .button + .button {
+    margin-left: 6px;
+}
+
+.button-small {
+    padding: 6px 14px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
 /* footer */
 .site-footer {
     max-width: 1280px;
