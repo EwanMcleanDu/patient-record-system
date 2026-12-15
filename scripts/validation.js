@@ -130,6 +130,22 @@ function validateMobile(value) {
     return "";
 }
 
+/** email, something @ something . something, no spaces. only regex in the app */
+function validateEmail(value) {
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const validEmail = emailPattern.test(value);
+
+    if (value === "") {
+        return "Enter an email address.";
+    }
+
+    if (!validEmail) {
+        return "Enter an email address like name@example.com.";
+    }
+
+    return "";
+}
+
 /**
  * Runs all the checks, returns an array of problems { field, message }.
  * Empty array means the form is valid. Health info isn't checked, it's optional
@@ -143,6 +159,7 @@ function validatePatient(formValues, today) {
         { field: "height", message: validateMeasurement(formValues.height, "Height", 30, 200, "cm") },
         { field: "weight", message: validateMeasurement(formValues.weight, "Weight", 1, 200, "kg") },
         { field: "mobile", message: validateMobile(formValues.mobile) },
+        { field: "email", message: validateEmail(formValues.email) }
     ];
 
     // only keep the checks that found a problem
