@@ -41,6 +41,40 @@ function addPatientToList(patientList, newPatient) {
 }
 
 /**
+ * Returns a new array with the patient swapped for a new object with the edited details.
+ * id and createdAt stay the same, updatedAt is now. New object because slice() only copies the array,
+ * so changing the old one would change the page before it's saved
+ */
+function updatePatientInList(patientList, patientId, formValues, now) {
+    const index = findPatientIndexById(patientList, patientId);
+    const updatedList = patientList.slice();
+
+    if (index === -1) {
+        return updatedList;
+    }
+
+    const originalPatient = patientList[index];
+
+    const updatedPatient = {
+        patientId: originalPatient.patientId,
+        firstName: formValues.firstName,
+        lastName: formValues.lastName,
+        dateOfBirth: formValues.dateOfBirth,
+        heightCm: Number(formValues.height),
+        weightKg: Number(formValues.weight),
+        sex: formValues.sex,
+        mobile: cleanMobileNumber(formValues.mobile),
+        email: formValues.email,
+        healthInfo: formValues.healthInfo,
+        createdAt: originalPatient.createdAt,
+        updatedAt: now.toISOString()
+    };
+
+    updatedList[index] = updatedPatient;
+    return updatedList;
+}
+
+/**
  * Finds where a patient is in the list by id, -1 if they're not there.
  * Stops at the first match
  */
