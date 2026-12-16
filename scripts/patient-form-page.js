@@ -77,6 +77,8 @@ function clearFieldErrors() {
         }
     }
 
+    errorSummary.hidden = true;
+    errorSummaryList.innerHTML = "";
 }
 
 /**
@@ -102,8 +104,26 @@ function showFieldErrors(errors) {
             input.setAttribute("aria-invalid", "true");
         }
 
+        // link in the summary that goes to the field
+        const listItem = document.createElement("li");
+        const link = document.createElement("a");
+        link.href = `#${firstInput.id}`;
+        link.textContent = error.message;
+        link.addEventListener("click", function (event) {
+            event.preventDefault();
+            firstInput.focus();
+        });
+        listItem.appendChild(link);
+        errorSummaryList.appendChild(listItem);
     }
 
+    if (errors.length === 1) {
+        errorSummaryHeading.textContent = "There is 1 problem with this patient record";
+    } else {
+        errorSummaryHeading.textContent = `There are ${errors.length} problems with this patient record`;
+    }
+
+    errorSummary.hidden = false;
 }
 
 /** adds a new patient and only accepts it if the save worked, then goes to their page */

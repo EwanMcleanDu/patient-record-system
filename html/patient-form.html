@@ -43,6 +43,13 @@
             <p class="note form-note" id="idNote">This patient will be given ID <strong id="nextId"></strong> when saved.</p>
 
             <div id="statusMessage" class="status" role="status"></div>
+
+            <div id="errorSummary" class="error-summary" tabindex="-1" aria-labelledby="errorSummaryHeading" hidden>
+                <h2 id="errorSummaryHeading">There is a problem with this patient record</h2>
+                <ul id="errorSummaryList"></ul>
+                <p>Nothing has been saved yet.</p>
+            </div>
+
             <form id="patientForm" class="patient-form" novalidate>
                 <div class="field-row">
                     <div class="field" id="firstNameField">
