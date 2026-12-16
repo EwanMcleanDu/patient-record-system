@@ -37,7 +37,14 @@
 
     <main id="main" class="page page-narrow" tabindex="-1">
         <a class="back-link" href="../index.html">Back to patients</a>
+        <section id="notFound" class="card" aria-labelledby="notFoundHeading" hidden>
+            <h1 id="notFoundHeading">Patient not found</h1>
+            <p id="notFoundMessage"></p>
+            <a class="button" href="../index.html">Back to patients</a>
+        </section>
+
         <section class="card" id="formCard" aria-labelledby="formHeading">
+            <p class="edit-label" id="editLabel" hidden>Edit mode</p>
             <h1 id="formHeading">Add patient</h1>
             <p class="page-intro">All fields are required except health information.</p>
             <p class="note form-note" id="idNote">This patient will be given ID <strong id="nextId"></strong> when saved.</p>

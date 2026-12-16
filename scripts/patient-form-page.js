@@ -61,6 +61,47 @@ function readFormValues() {
     };
 }
 
+/** puts a patient's details in the form ready to edit */
+function fillForm(patient) {
+    firstNameInput.value = patient.firstName;
+    lastNameInput.value = patient.lastName;
+    dateOfBirthInput.value = patient.dateOfBirth;
+    sexFemaleInput.checked = patient.sex === "Female";
+    sexMaleInput.checked = patient.sex === "Male";
+    heightInput.value = String(patient.heightCm);
+    weightInput.value = String(patient.weightKg);
+    mobileInput.value = formatMobile(patient.mobile);
+    emailInput.value = patient.email;
+    healthInfoInput.value = patient.healthInfo;
+}
+
+/** switches the page to edit mode, the id is shown as text so it can't be changed */
+function setUpEditMode(patient) {
+    const fullName = `${patient.firstName} ${patient.lastName}`;
+
+    document.title = `Edit ${fullName} | Patient Record System`;
+    editLabel.hidden = false;
+    formCard.className = "card form-card-editing";
+    formHeading.textContent = `Editing patient ${patient.patientId}`;
+    idNote.textContent = `Patient ID ${patient.patientId} can't be changed.`;
+    saveButton.textContent = "Save changes";
+    cancelLink.href = `patient.html?id=${patient.patientId}`;
+
+    // you get to editing from the patients list so Patients is the current page link
+    document.getElementById("navAddLink").removeAttribute("aria-current");
+    document.getElementById("navPatientsLink").setAttribute("aria-current", "page");
+
+    fillForm(patient);
+}
+
+/** shown when the address asks to edit a patient that isn't stored */
+function showPatientNotFound(patientId) {
+    document.title = "Patient not found | Patient Record System";
+    notFoundMessage.textContent = `We couldn't find patient ${patientId}. They may have been deleted.`;
+    formCard.hidden = true;
+    notFoundBox.hidden = false;
+}
+
 /** hides all the error messages, red borders and the summary */
 function clearFieldErrors() {
     for (const fieldName of checkedFields) {
@@ -148,6 +189,24 @@ function addPatient(formValues) {
     }
 }
 
+/** saves the edits (prepare, save, accept), id and createdAt stay and only updatedAt changes */
+function updatePatient(formValues) {
+    // 1. make a new list with a new object for this patient
+    const proposedPatients = updatePatientInList(patients, editingPatientId, formValues, new Date());
+
+    // 2. save (counter doesn't change when editing)
+    const saved = savePatientsToLocalStorage(proposedPatients, nextPatientNumber);
+
+    // 3. only accept it if it saved
+    if (saved) {
+        patients = proposedPatients;
+        saveStatusMessage(`Changes to ${editingPatientId} (${formValues.firstName} ${formValues.lastName}) saved.`, "success");
+        window.location.href = `patient.html?id=${editingPatientId}`;
+    } else {
+        showMessage("Couldn't save to this browser, so nothing was changed. Please try again.", "error");
+    }
+}
+
 /** runs on submit, validates first and stops if anything's wrong */
 function handleFormSubmit(event) {
     // stop the form reloading the page
@@ -168,6 +227,8 @@ function handleFormSubmit(event) {
 
     if (editingPatientId === null) {
         addPatient(formValues);
+    } else {
+        updatePatient(formValues);
     }
 }
 
@@ -177,6 +238,13 @@ showStorageProblem(savedData.status);
 
 if (editingPatientId === null) {
     nextIdText.textContent = createPatientId(nextPatientNumber);
+} else {
+    const patientToEdit = findPatientById(patients, editingPatientId);
+    if (patientToEdit === null) {
+        showPatientNotFound(editingPatientId);
+    } else {
+        setUpEditMode(patientToEdit);
+    }
 }
 
 patientForm.addEventListener("submit", function (event) {
