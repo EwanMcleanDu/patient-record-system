@@ -124,6 +124,7 @@ function showFieldErrors(errors) {
     }
 
     errorSummary.hidden = false;
+    errorSummary.focus();
 }
 
 /** adds a new patient and only accepts it if the save worked, then goes to their page */
