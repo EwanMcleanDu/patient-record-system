@@ -88,4 +88,5 @@ function refreshList() {
 
 // start up
 showWaitingMessage();
+showStorageProblem(savedData.status);
 refreshList();

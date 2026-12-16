@@ -171,6 +171,7 @@ function handleFormSubmit(event) {
 
 // start up
 updateHeaderCount(patients.length);
+showStorageProblem(savedData.status);
 
 if (editingPatientId === null) {
     nextIdText.textContent = createPatientId(nextPatientNumber);

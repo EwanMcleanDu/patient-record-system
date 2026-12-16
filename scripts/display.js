@@ -22,6 +22,16 @@ function showWaitingMessage() {
     }
 }
 
+/** explains a problem with the saved data, status comes from loadPatientsFromLocalStorage() */
+function showStorageProblem(status) {
+    if (status === "unreadable-backed-up") {
+        showMessage("Saved patient data couldn't be read. It's been kept as a backup, and the app has started with an empty list.", "error");
+    } else if (status === "unreadable-not-backed-up") {
+        showMessage("Saving is paused. Saved patient data couldn't be read or backed up, so nothing will be saved over it.", "error");
+    } else if (status === "unavailable") {
+        showMessage("This browser is blocking storage, so patients can't be saved here.", "error");
+    }
+}
 
 /** updates the patient count in the header */
 function updateHeaderCount(count) {
