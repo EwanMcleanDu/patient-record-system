@@ -53,6 +53,18 @@ function createPatientRow(patient, today) {
     const categoryCell = addCell(row, "");
     categoryCell.appendChild(createBmiBadge(category));
 
+    // view and edit go to other pages so they're links
+    // delete does something on this page so it's a button
+    const actionsCell = addCell(row, "");
+    actionsCell.className = "cell-actions";
+
+    const viewLink = document.createElement("a");
+    viewLink.className = "button button-secondary button-small";
+    viewLink.href = `html/patient.html?id=${patient.patientId}`;
+    viewLink.textContent = "View";
+    viewLink.setAttribute("aria-label", `View ${fullName}`);
+    actionsCell.appendChild(viewLink);
+
     return row;
 }
 
