@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient details | Patient Record System</title>
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../scripts/storage.js" defer></script>
+    <script src="../scripts/records.js" defer></script>
+    <script src="../scripts/calculations.js" defer></script>
+    <script src="../scripts/display.js" defer></script>
+    <script src="../scripts/patient-page.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="brand">
+                <svg class="brand-logo" width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#FFFFFF"></rect><path d="M15 9h6v6h6v6h-6v6h-6v-6H9v-6h6z" fill="#0E4F55"></path></svg>
+                <p class="brand-name">Patient Record System</p>
+                <span class="demo-tag">Demo: fictional patients only</span>
+            </div>
+            <p class="header-count" id="headerCount"></p>
+        </div>
+        <nav class="main-nav" aria-label="Main">
+            <ul>
+                <li><a href="../index.html" aria-current="page">Patients</a></li>
+                <li><a href="patient-form.html">Add patient</a></li>
+                <li><a href="statistics.html">Statistics</a></li>
+                <li><a href="help.html">Help</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main" class="page" tabindex="-1">
+        <div class="page-top">
+            <div id="statusMessage" class="status" role="status"></div>
+            <a class="back-link" href="../index.html">Back to patients</a>
+        </div>
+
+        <section id="notFound" class="card" aria-labelledby="notFoundHeading" hidden>
+            <h1 id="notFoundHeading">Patient not found</h1>
+            <p id="notFoundMessage"></p>
+            <a class="button" href="../index.html">Back to patients</a>
+        </section>
+
+        <div id="patientDetails" class="details-page" hidden>
+            <div class="page-heading">
+                <div>
+                    <p class="patient-id-label" id="detailsIdLabel"></p>
+                    <h1 id="detailsName">Patient details</h1>
+                </div>
+            </div>
+
+            <div class="details-grid">
+                <section class="card" aria-labelledby="personalHeading">
+                    <h2 id="personalHeading">Personal details</h2>
+                    <dl class="details-list">
+                        <div><dt>Date of birth</dt><dd id="detailDateOfBirth"></dd></div>
+                        <div><dt>Age</dt><dd id="detailAge"></dd></div>
+                        <div><dt>Sex</dt><dd id="detailSex"></dd></div>
+                        <div><dt>Mobile</dt><dd id="detailMobile"></dd></div>
+                        <div class="details-wide"><dt>Email</dt><dd id="detailEmail"></dd></div>
+                    </dl>
+                </section>
+
+                <section class="card" aria-labelledby="measureHeading">
+                    <h2 id="measureHeading">Measurements and BMI</h2>
+                    <dl class="details-list">
+                        <div><dt>Height</dt><dd id="detailHeight"></dd></div>
+                        <div><dt>Weight</dt><dd id="detailWeight"></dd></div>
+                    </dl>
+                    <div class="bmi-box">
+                        <span class="bmi-label">BMI</span>
+                        <span class="bmi-value" id="detailBmi"></span>
+                        <span id="detailBmiBadge"></span>
+                    </div>
+                    <p class="help-small">BMI is weight in kg divided by height in metres squared. Normal is 18.5 to 24.9.</p>
+                </section>
+            </div>
+
+            <section class="card" aria-labelledby="healthHeading">
+                <h2 id="healthHeading">Health information</h2>
+                <p id="detailHealthInfo" class="health-info"></p>
+            </section>
+
+        </div>
+    </main>
+
+
+    <footer class="site-footer">
+        <p>GA21011 Web Development I coursework. All patient details are fictional.</p>
+    </footer>
+</body>
+</html>

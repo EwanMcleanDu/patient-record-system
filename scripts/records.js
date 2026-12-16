@@ -40,3 +40,29 @@ function addPatientToList(patientList, newPatient) {
     return updatedList;
 }
 
+/**
+ * Finds where a patient is in the list by id, -1 if they're not there.
+ * Stops at the first match
+ */
+function findPatientIndexById(patientList, patientId) {
+    let foundIndex = -1;
+
+    for (let i = 0; i < patientList.length; i++) {
+        if (patientList[i].patientId === patientId) {
+            foundIndex = i;
+            break;
+        }
+    }
+
+    return foundIndex;
+}
+
+/** finds a patient by id, returns the patient or null */
+function findPatientById(patientList, patientId) {
+    const index = findPatientIndexById(patientList, patientId);
+
+    if (index === -1) {
+        return null;
+    }
+    return patientList[index];
+}

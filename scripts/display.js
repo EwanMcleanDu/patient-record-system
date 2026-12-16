@@ -55,6 +55,11 @@ function formatDate(isoDate) {
     return `${day} ${monthNames[month - 1]} ${year}`;
 }
 
+/** "07700900001" becomes "07700 900001" so it's easier to read */
+function formatMobile(mobile) {
+    return `${mobile.slice(0, 5)} ${mobile.slice(5)}`;
+}
+
 
 /** rounds bmi to 1 decimal place for showing only, 26.6299 gives "26.6" */
 function formatBmi(bmi) {
