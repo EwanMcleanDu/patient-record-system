@@ -60,6 +60,21 @@ function formatMobile(mobile) {
     return `${mobile.slice(0, 5)} ${mobile.slice(5)}`;
 }
 
+/** adds a 0 in front of numbers under 10 so it's 09:05 not 9:5 */
+function twoDigits(number) {
+    if (number < 10) {
+        return `0${number}`;
+    }
+    return String(number);
+}
+
+/** iso date-time to "17 Nov 2026, 09:12" (uk format, local time) */
+function formatDateTime(isoDateTime) {
+    const date = new Date(isoDateTime);
+    const hours = twoDigits(date.getHours());
+    const minutes = twoDigits(date.getMinutes());
+    return `${date.getDate()} ${monthNames[date.getMonth()]} ${date.getFullYear()}, ${hours}:${minutes}`;
+}
 
 /** rounds bmi to 1 decimal place for showing only, 26.6299 gives "26.6" */
 function formatBmi(bmi) {

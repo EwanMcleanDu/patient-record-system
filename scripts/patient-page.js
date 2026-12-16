@@ -47,6 +47,7 @@ function displayPatientDetails(patient, today) {
         setText("detailHealthInfo", patient.healthInfo);
     }
 
+    setText("recordTimes", `Created ${formatDateTime(patient.createdAt)}. Last updated ${formatDateTime(patient.updatedAt)}.`);
 
 
     notFoundBox.hidden = true;
