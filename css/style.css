@@ -594,6 +594,99 @@ textarea {
     color: #9A1419;
 }
 
+/* patient details page */
+.details-page {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.patient-id-label {
+    margin: 0 0 2px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--teal);
+}
+
+.details-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.details-grid > .card {
+    flex: 1 1 380px;
+    min-width: 0;
+}
+
+.details-list {
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 24px;
+}
+
+.details-list dt {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.details-list dd {
+    margin: 2px 0 0;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.details-wide {
+    grid-column: 1 / -1;
+}
+
+.bmi-box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 18px;
+    padding: 14px 16px;
+    border: 1px solid #D3E6E5;
+    border-radius: 12px;
+    background: #F3F8F8;
+}
+
+.bmi-label {
+    font-size: 15px;
+    font-weight: 600;
+    color: #3E4F5C;
+}
+
+.bmi-value {
+    font-size: 34px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.health-info {
+    margin: 0;
+    white-space: pre-line;
+}
+
+.record-times {
+    margin: 0;
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+.empty-message {
+    margin: 0;
+    padding: 24px;
+    color: var(--text-muted);
+}
+
+.empty-message p {
+    margin: 0 0 12px;
+}
+
 /* footer */
 .site-footer {
     max-width: 1280px;
