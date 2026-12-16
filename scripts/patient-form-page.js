@@ -143,6 +143,8 @@ function addPatient(formValues) {
         nextPatientNumber = proposedNextNumber;
         saveStatusMessage(`Patient ${newPatient.patientId} (${newPatient.firstName} ${newPatient.lastName}) added.`, "success");
         window.location.href = "../index.html";
+    } else {
+        showMessage("Couldn't save to this browser, so nothing was changed. Please try again.", "error");
     }
 }
 
