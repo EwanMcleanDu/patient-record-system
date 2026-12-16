@@ -65,6 +65,13 @@ function createPatientRow(patient, today) {
     viewLink.setAttribute("aria-label", `View ${fullName}`);
     actionsCell.appendChild(viewLink);
 
+    const editLink = document.createElement("a");
+    editLink.className = "button button-secondary button-small";
+    editLink.href = `html/patient-form.html?id=${patient.patientId}`;
+    editLink.textContent = "Edit";
+    editLink.setAttribute("aria-label", `Edit ${fullName}`);
+    actionsCell.appendChild(editLink);
+
     return row;
 }
 

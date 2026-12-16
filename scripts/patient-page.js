@@ -49,6 +49,7 @@ function displayPatientDetails(patient, today) {
 
     setText("recordTimes", `Created ${formatDateTime(patient.createdAt)}. Last updated ${formatDateTime(patient.updatedAt)}.`);
 
+    editLink.href = `patient-form.html?id=${patient.patientId}`;
 
     notFoundBox.hidden = true;
     detailsBox.hidden = false;
