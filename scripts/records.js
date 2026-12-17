@@ -75,6 +75,21 @@ function updatePatientInList(patientList, patientId, formValues, now) {
 }
 
 /**
+ * Returns a new array without the patient with this id.
+ * slice() copies it then splice() takes one out
+ */
+function removePatientFromList(patientList, patientId) {
+    const index = findPatientIndexById(patientList, patientId);
+    const updatedList = patientList.slice();
+
+    if (index !== -1) {
+        updatedList.splice(index, 1);
+    }
+
+    return updatedList;
+}
+
+/**
  * Finds where a patient is in the list by id, -1 if they're not there.
  * Stops at the first match
  */

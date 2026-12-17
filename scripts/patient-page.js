@@ -55,6 +55,37 @@ function displayPatientDetails(patient, today) {
     detailsBox.hidden = false;
 }
 
+/** asks to confirm before deleting, names the patient */
+function confirmDelete(patient) {
+    const fullName = `${patient.firstName} ${patient.lastName}`;
+
+    openConfirmDialog({
+        title: "Delete this patient record?",
+        message: `This will permanently delete ${patient.patientId} ${fullName} (born ${formatDate(patient.dateOfBirth)}).`,
+        confirmLabel: "Delete patient"
+    }, function () {
+        deletePatient(patient);
+    });
+}
+
+/** deletes this patient (prepare, save, accept) then goes back to the list */
+function deletePatient(patient) {
+    // 1. prepare
+    const proposedPatients = removePatientFromList(patients, patient.patientId);
+
+    // 2. save (counter stays the same so the id is never reused)
+    const saved = savePatientsToLocalStorage(proposedPatients, nextPatientNumber);
+
+    // 3. only accept it if it saved
+    if (saved) {
+        patients = proposedPatients;
+        saveStatusMessage(`Patient ${patient.patientId} (${patient.firstName} ${patient.lastName}) deleted.`, "success");
+        window.location.href = "../index.html";
+    } else {
+        showMessage("Couldn't save to this browser, so nothing was changed. Please try again.", "error");
+    }
+}
+
 /** shown when there's no id in the address or it isn't stored (a deleted patient for example) */
 function showPatientNotFound(patientId) {
     if (patientId === null) {
@@ -67,6 +98,7 @@ function showPatientNotFound(patientId) {
 }
 
 // start up
+setUpConfirmDialog();
 showWaitingMessage();
 showStorageProblem(savedData.status);
 updateHeaderCount(patients.length);
@@ -76,4 +108,7 @@ if (selectedPatient === null) {
     showPatientNotFound(selectedPatientId);
 } else {
     displayPatientDetails(selectedPatient, new Date());
+    deleteButton.addEventListener("click", function () {
+        confirmDelete(selectedPatient);
+    });
 }
