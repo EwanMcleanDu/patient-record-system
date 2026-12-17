@@ -589,6 +589,33 @@ textarea {
     flex: 2 1 280px;
 }
 
+/* sort buttons in the table headings */
+.sort-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-weight: 700;
+    color: var(--text);
+    cursor: pointer;
+}
+
+.sort-button:hover {
+    color: var(--teal);
+}
+
+.sort-active {
+    color: var(--teal);
+}
+
+.sort-arrow {
+    font-size: 14px;
+}
+
 /* patient table */
 .table-card {
     padding: 0;

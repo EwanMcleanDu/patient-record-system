@@ -220,6 +220,28 @@ function displayPatients(visiblePatients, today) {
     }
 }
 
+/** shows which column it's sorted by, arrow on the button, aria-sort on the heading and the caption */
+function updateSortIndicators() {
+    for (const column of sortColumns) {
+        const arrow = column.button.querySelector(".sort-arrow");
+
+        if (column.key === currentSort.key) {
+            column.heading.setAttribute("aria-sort", currentSort.direction);
+            column.button.className = "sort-button sort-active";
+            if (currentSort.direction === "ascending") {
+                arrow.textContent = "↑";
+            } else {
+                arrow.textContent = "↓";
+            }
+            tableCaption.textContent = `Patients, sorted by ${column.label} (${currentSort.direction})`;
+        } else {
+            column.heading.setAttribute("aria-sort", "none");
+            column.button.className = "sort-button";
+            arrow.textContent = "↕";
+        }
+    }
+}
+
 /** sorts by a new column or flips the order if it's the same column again */
 function changeSort(sortKey) {
     if (currentSort.key === sortKey) {
@@ -285,6 +307,7 @@ function refreshList() {
     const today = new Date();
     updateHeaderCount(patients.length);
     displayPatients(getVisiblePatients(today), today);
+    updateSortIndicators();
 }
 
 // event listeners
