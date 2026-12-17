@@ -72,6 +72,16 @@ function createPatientRow(patient, today) {
     editLink.setAttribute("aria-label", `Edit ${fullName}`);
     actionsCell.appendChild(editLink);
 
+    const deleteButton = document.createElement("button");
+    deleteButton.type = "button";
+    deleteButton.className = "button button-danger button-small";
+    deleteButton.textContent = "Delete";
+    deleteButton.setAttribute("aria-label", `Delete ${fullName}`);
+    deleteButton.addEventListener("click", function () {
+        confirmDelete(patient);
+    });
+    actionsCell.appendChild(deleteButton);
+
     return row;
 }
 
@@ -98,6 +108,42 @@ function displayPatients(visiblePatients, today) {
     }
 }
 
+/** asks to confirm before deleting, names the patient */
+function confirmDelete(patient) {
+    const fullName = `${patient.firstName} ${patient.lastName}`;
+
+    openConfirmDialog({
+        title: "Delete this patient record?",
+        message: `This will permanently delete ${patient.patientId} ${fullName} (born ${formatDate(patient.dateOfBirth)}).`,
+        confirmLabel: "Delete patient"
+    }, function () {
+        deletePatient(patient.patientId);
+    });
+}
+
+/**
+ * Deletes one patient: make a list without them, save it, accept if it saved.
+ * Counter is saved as it was so the id never gets given out again
+ */
+function deletePatient(patientId) {
+    const patient = findPatientById(patients, patientId);
+
+    // 1. prepare
+    const proposedPatients = removePatientFromList(patients, patientId);
+
+    // 2. save
+    const saved = savePatientsToLocalStorage(proposedPatients, nextPatientNumber);
+
+    // 3. only accept it if it saved
+    if (saved) {
+        patients = proposedPatients;
+        refreshList();
+        showMessage(`Patient ${patient.patientId} (${patient.firstName} ${patient.lastName}) deleted.`, "success");
+    } else {
+        showMessage("Couldn't save to this browser, so nothing was changed. Please try again.", "error");
+    }
+}
+
 /** redraws the page from the current state */
 function refreshList() {
     const today = new Date();
@@ -106,6 +152,7 @@ function refreshList() {
 }
 
 // start up
+setUpConfirmDialog();
 showWaitingMessage();
 showStorageProblem(savedData.status);
 refreshList();
