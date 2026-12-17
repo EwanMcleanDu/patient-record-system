@@ -38,12 +38,35 @@ function matchesSearch(patient, searchText) {
            fullName.includes(search);
 }
 
+/** true if the patient matches all the chosen filters, "all" lets everyone through */
+function matchesFilters(patient, filters, today) {
+    if (filters.sex !== "all" && patient.sex !== filters.sex) {
+        return false;
+    }
+
+    if (filters.bmiCategory !== "all") {
+        const category = getBmiCategory(calculateBmi(patient.heightCm, patient.weightKg));
+        if (category !== filters.bmiCategory) {
+            return false;
+        }
+    }
+
+    if (filters.ageBand !== "all") {
+        const ageBand = getAgeBand(calculateAge(patient.dateOfBirth, today));
+        if (ageBand !== filters.ageBand) {
+            return false;
+        }
+    }
+
+    return true;
+}
+
 /** search, then filter, then sort, gives the patients to show */
 function getVisiblePatients(today) {
     const matchingPatients = [];
 
     for (const patient of patients) {
-        if (matchesSearch(patient, currentFilters.searchText)) {
+        if (matchesSearch(patient, currentFilters.searchText) && matchesFilters(patient, currentFilters, today)) {
             matchingPatients.push(patient);
         }
     }
@@ -195,6 +218,21 @@ function refreshList() {
 // event listeners
 searchInput.addEventListener("input", function () {
     currentFilters.searchText = searchInput.value;
+    refreshList();
+});
+
+filterSex.addEventListener("change", function () {
+    currentFilters.sex = filterSex.value;
+    refreshList();
+});
+
+filterBmi.addEventListener("change", function () {
+    currentFilters.bmiCategory = filterBmi.value;
+    refreshList();
+});
+
+filterAge.addEventListener("change", function () {
+    currentFilters.ageBand = filterAge.value;
     refreshList();
 });
 

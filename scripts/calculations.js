@@ -34,6 +34,18 @@ function calculateAge(dateOfBirth, today) {
     return age;
 }
 
+/** puts an age in one of the age bands for the filter */
+function getAgeBand(age) {
+    if (age <= 17) {
+        return "0-17";
+    } else if (age <= 49) {
+        return "18-49";
+    } else if (age <= 64) {
+        return "50-64";
+    } else {
+        return "65+";
+    }
+}
 
 /**
  * bmi = weight in kg divided by height in metres squared.
