@@ -124,9 +124,11 @@ function displayPatients(visiblePatients, today) {
     }
 
     const noPatientsSaved = patients.length === 0;
+    const noneMatch = !noPatientsSaved && visiblePatients.length === 0;
 
     patientTable.hidden = visiblePatients.length === 0;
     emptyMessage.hidden = !noPatientsSaved;
+    noMatchesBox.hidden = !noneMatch;
 
     if (noPatientsSaved) {
         resultsCount.textContent = "No patients stored yet";
@@ -135,6 +137,16 @@ function displayPatients(visiblePatients, today) {
     } else {
         resultsCount.textContent = `Showing ${visiblePatients.length} of ${patients.length} patients`;
     }
+}
+
+/** clears the search box and puts the filters back to All, sort stays as it is */
+function clearFilters() {
+    currentFilters = { searchText: "", sex: "all", bmiCategory: "all", ageBand: "all" };
+    searchInput.value = "";
+    filterSex.value = "all";
+    filterBmi.value = "all";
+    filterAge.value = "all";
+    refreshList();
 }
 
 /** asks to confirm before deleting, names the patient */
@@ -184,6 +196,15 @@ function refreshList() {
 searchInput.addEventListener("input", function () {
     currentFilters.searchText = searchInput.value;
     refreshList();
+});
+
+clearFiltersButton.addEventListener("click", function () {
+    clearFilters();
+});
+
+noMatchesClearButton.addEventListener("click", function () {
+    clearFilters();
+    searchInput.focus();
 });
 
 // start up

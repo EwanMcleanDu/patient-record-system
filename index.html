@@ -87,6 +87,10 @@
 
         <section class="card table-card" aria-labelledby="tableCaption">
             <p id="emptyMessage" class="empty-message" hidden>No patients yet. Add your first patient, or load the sample patients.</p>
+            <div id="noMatches" class="empty-message" hidden>
+                <p>No patients match your search or filters.</p>
+                <button type="button" class="button button-secondary" id="noMatchesClearButton">Clear filters</button>
+            </div>
             <div class="table-wrapper">
                 <table id="patientTable" class="patient-table">
                     <caption id="tableCaption">Patients</caption>
