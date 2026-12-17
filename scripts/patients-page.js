@@ -16,6 +16,15 @@ const noMatchesClearButton = document.getElementById("noMatchesClearButton");
 const loadSamplesButton = document.getElementById("loadSamplesButton");
 const clearAllButton = document.getElementById("clearAllButton");
 
+// columns you can sort by, one object each
+// so one loop can set up all the sort buttons
+const sortColumns = [
+    { key: "patientId", label: "ID", heading: document.getElementById("idHeading"), button: document.getElementById("sortById") },
+    { key: "name", label: "name", heading: document.getElementById("nameHeading"), button: document.getElementById("sortByName") },
+    { key: "age", label: "age", heading: document.getElementById("ageHeading"), button: document.getElementById("sortByAge") },
+    { key: "bmi", label: "BMI", heading: document.getElementById("bmiHeading"), button: document.getElementById("sortByBmi") }
+];
+
 
 // state
 const savedData = loadPatientsFromLocalStorage();
@@ -23,6 +32,7 @@ let patients = savedData.patients;
 let nextPatientNumber = savedData.nextPatientNumber;
 
 // how the list is sorted and filtered at the moment (this page only, not saved)
+let currentSort = { key: "patientId", direction: "ascending" };
 let currentFilters = { searchText: "", sex: "all", bmiCategory: "all", ageBand: "all" };
 
 /** true if the search text is in the id, first name, last name or full name, ignoring capitals */
@@ -61,6 +71,54 @@ function matchesFilters(patient, filters, today) {
     return true;
 }
 
+/**
+ * Compares two bits of text ignoring capitals.
+ * Negative if the first comes first, positive if the second does, 0 if they're the same
+ */
+function compareText(first, second) {
+    const a = first.toLowerCase();
+    const b = second.toLowerCase();
+
+    if (a < b) {
+        return -1;
+    } else if (a > b) {
+        return 1;
+    }
+    return 0;
+}
+
+/**
+ * Returns a sorted copy so the original order isn't changed.
+ * sort() compares two patients at a time, negative means a goes first and positive means b does
+ */
+function sortPatients(patientList, sortKey, direction, today) {
+    const sortedList = patientList.slice();
+
+    sortedList.sort(function (a, b) {
+        let result = 0;
+
+        if (sortKey === "name") {
+            result = compareText(a.lastName, b.lastName);
+            if (result === 0) {
+                result = compareText(a.firstName, b.firstName);
+            }
+        } else if (sortKey === "age") {
+            result = calculateAge(a.dateOfBirth, today) - calculateAge(b.dateOfBirth, today);
+        } else if (sortKey === "bmi") {
+            result = calculateBmi(a.heightCm, a.weightKg) - calculateBmi(b.heightCm, b.weightKg);
+        } else {
+            result = compareText(a.patientId, b.patientId);
+        }
+
+        if (direction === "descending") {
+            result = -result;
+        }
+        return result;
+    });
+
+    return sortedList;
+}
+
 /** search, then filter, then sort, gives the patients to show */
 function getVisiblePatients(today) {
     const matchingPatients = [];
@@ -71,7 +129,7 @@ function getVisiblePatients(today) {
         }
     }
 
-    return matchingPatients;
+    return sortPatients(matchingPatients, currentSort.key, currentSort.direction, today);
 }
 
 /**
@@ -162,6 +220,20 @@ function displayPatients(visiblePatients, today) {
     }
 }
 
+/** sorts by a new column or flips the order if it's the same column again */
+function changeSort(sortKey) {
+    if (currentSort.key === sortKey) {
+        if (currentSort.direction === "ascending") {
+            currentSort.direction = "descending";
+        } else {
+            currentSort.direction = "ascending";
+        }
+    } else {
+        currentSort = { key: sortKey, direction: "ascending" };
+    }
+    refreshList();
+}
+
 /** clears the search box and puts the filters back to All, sort stays as it is */
 function clearFilters() {
     currentFilters = { searchText: "", sex: "all", bmiCategory: "all", ageBand: "all" };
@@ -244,6 +316,12 @@ noMatchesClearButton.addEventListener("click", function () {
     clearFilters();
     searchInput.focus();
 });
+
+for (const column of sortColumns) {
+    column.button.addEventListener("click", function () {
+        changeSort(column.key);
+    });
+}
 
 // start up
 setUpConfirmDialog();
