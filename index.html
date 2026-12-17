@@ -45,6 +45,46 @@
                 <a class="button" href="html/patient-form.html">Add patient</a>
             </div>
         </div>
+
+        <section class="card filters" aria-labelledby="filtersHeading">
+            <h2 id="filtersHeading" class="visually-hidden">Search and filters</h2>
+            <div class="filter-row">
+                <div class="field field-search">
+                    <label for="searchInput">Search by patient ID or name</label>
+                    <input id="searchInput" type="search" placeholder="e.g. P0004 or MacLeod" autocomplete="off">
+                </div>
+                <div class="field">
+                    <label for="filterSex">Sex</label>
+                    <select id="filterSex">
+                        <option value="all">All</option>
+                        <option value="Female">Female</option>
+                        <option value="Male">Male</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="filterBmi">BMI category</label>
+                    <select id="filterBmi">
+                        <option value="all">All</option>
+                        <option value="Underweight">Underweight</option>
+                        <option value="Normal">Normal</option>
+                        <option value="Overweight">Overweight</option>
+                        <option value="Obese">Obese</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="filterAge">Age band</label>
+                    <select id="filterAge">
+                        <option value="all">All</option>
+                        <option value="0-17">0 to 17</option>
+                        <option value="18-49">18 to 49</option>
+                        <option value="50-64">50 to 64</option>
+                        <option value="65+">65 and over</option>
+                    </select>
+                </div>
+                <button type="button" class="button button-secondary" id="clearFiltersButton">Clear filters</button>
+            </div>
+        </section>
+
         <section class="card table-card" aria-labelledby="tableCaption">
             <p id="emptyMessage" class="empty-message" hidden>No patients yet. Add your first patient, or load the sample patients.</p>
             <div class="table-wrapper">
