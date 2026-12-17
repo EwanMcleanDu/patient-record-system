@@ -95,3 +95,56 @@ function getPatientIdFromAddress() {
     return addressParameters.get("id");
 }
 
+// confirmation box (a <dialog>)
+// shared state like unsaved, what to do if they confirm,
+// which button opened the box and if they confirmed
+let pendingConfirmAction = null;
+let dialogOpenedFrom = null;
+let dialogConfirmed = false;
+
+/** hooks up the box's buttons, called once per page so each button only gets one listener */
+function setUpConfirmDialog() {
+    const dialog = document.getElementById("confirmDialog");
+    const cancelButton = document.getElementById("confirmCancel");
+    const confirmButton = document.getElementById("confirmOk");
+
+    cancelButton.addEventListener("click", function () {
+        dialog.close();
+    });
+
+    confirmButton.addEventListener("click", function () {
+        dialogConfirmed = true;
+        dialog.close();
+        pendingConfirmAction();
+    });
+
+    // runs however the box closes (cancel, escape or confirm)
+    // cancelled so focus goes back to the button they pressed
+    // confirmed, that button might be gone so focus goes to main
+    dialog.addEventListener("close", function () {
+        if (dialogConfirmed) {
+            document.getElementById("main").focus();
+        } else {
+            dialogOpenedFrom.focus();
+        }
+    });
+}
+
+/**
+ * Opens the confirmation box. options has the title, message and confirm label, onConfirm only runs if they confirm.
+ * Cancel gets focus first so Enter can't delete anything by accident
+ */
+function openConfirmDialog(options, onConfirm) {
+    const dialog = document.getElementById("confirmDialog");
+
+    pendingConfirmAction = onConfirm;
+    dialogOpenedFrom = document.activeElement;
+    dialogConfirmed = false;
+
+    document.getElementById("confirmTitle").textContent = options.title;
+    document.getElementById("confirmMessage").textContent = options.message;
+    document.getElementById("confirmOk").textContent = options.confirmLabel;
+
+    dialog.showModal();
+    document.getElementById("confirmCancel").focus();
+}

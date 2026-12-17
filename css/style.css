@@ -320,6 +320,41 @@ h3 {
     color: #FFFFFF;
 }
 
+/* confirmation dialog */
+.confirm-dialog {
+    width: min(500px, calc(100% - 32px));
+    padding: 28px;
+    border: 0;
+    border-radius: 16px;
+    color: var(--text);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+}
+
+.confirm-dialog::backdrop {
+    background: rgba(16, 24, 32, 0.55);
+}
+
+.confirm-dialog h2 {
+    margin: 0 0 8px;
+}
+
+.confirm-dialog p {
+    margin: 0 0 6px;
+}
+
+.dialog-warning {
+    font-weight: 600;
+    color: var(--red-dark);
+}
+
+.dialog-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 22px;
+}
+
 /* status messages */
 /* status box is always on the page so screen readers pick up changes, but it takes no space when empty */
 .page-top {

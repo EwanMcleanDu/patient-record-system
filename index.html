@@ -68,6 +68,15 @@
         </section>
     </main>
 
+    <dialog id="confirmDialog" class="confirm-dialog" aria-labelledby="confirmTitle" aria-describedby="confirmMessage">
+        <h2 id="confirmTitle">Delete this patient record?</h2>
+        <p id="confirmMessage"></p>
+        <p class="dialog-warning">This can't be undone.</p>
+        <div class="dialog-buttons">
+            <button type="button" class="button button-secondary" id="confirmCancel">Cancel</button>
+            <button type="button" class="button button-delete" id="confirmOk">Delete</button>
+        </div>
+    </dialog>
 
     <footer class="site-footer">
         <p>GA21011 Web Development I coursework. All patient details are fictional.</p>
