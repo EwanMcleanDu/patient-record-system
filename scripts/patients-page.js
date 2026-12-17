@@ -22,6 +22,35 @@ const savedData = loadPatientsFromLocalStorage();
 let patients = savedData.patients;
 let nextPatientNumber = savedData.nextPatientNumber;
 
+// how the list is sorted and filtered at the moment (this page only, not saved)
+let currentFilters = { searchText: "", sex: "all", bmiCategory: "all", ageBand: "all" };
+
+/** true if the search text is in the id, first name, last name or full name, ignoring capitals */
+function matchesSearch(patient, searchText) {
+    const search = searchText.trim().toLowerCase();
+
+    if (search === "") {
+        return true;
+    }
+
+    const fullName = `${patient.firstName} ${patient.lastName}`.toLowerCase();
+    return patient.patientId.toLowerCase().includes(search) ||
+           fullName.includes(search);
+}
+
+/** search, then filter, then sort, gives the patients to show */
+function getVisiblePatients(today) {
+    const matchingPatients = [];
+
+    for (const patient of patients) {
+        if (matchesSearch(patient, currentFilters.searchText)) {
+            matchingPatients.push(patient);
+        }
+    }
+
+    return matchingPatients;
+}
+
 /**
  * Adds a table cell with the text to a row.
  * textContent so anything typed in shows as plain text
@@ -148,8 +177,14 @@ function deletePatient(patientId) {
 function refreshList() {
     const today = new Date();
     updateHeaderCount(patients.length);
-    displayPatients(patients, today);
+    displayPatients(getVisiblePatients(today), today);
 }
+
+// event listeners
+searchInput.addEventListener("input", function () {
+    currentFilters.searchText = searchInput.value;
+    refreshList();
+});
 
 // start up
 setUpConfirmDialog();
