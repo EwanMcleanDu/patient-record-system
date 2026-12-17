@@ -795,6 +795,27 @@ textarea {
     margin: 0 0 12px;
 }
 
+/* data card on the patients page */
+.data-card {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 24px;
+}
+
+.data-card h2 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.data-card p {
+    margin: 2px 0 0;
+    font-size: 15px;
+    color: var(--text-muted);
+}
+
 /* footer */
 .site-footer {
     max-width: 1280px;

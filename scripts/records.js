@@ -89,6 +89,50 @@ function removePatientFromList(patientList, patientId) {
     return updatedList;
 }
 
+/** finds a patient with the same first name, last name and dob (ignoring capitals), or null */
+function findPatientByNameAndBirthDate(patientList, firstName, lastName, dateOfBirth) {
+    for (const patient of patientList) {
+        const sameFirstName = patient.firstName.toLowerCase() === firstName.toLowerCase();
+        const sameLastName = patient.lastName.toLowerCase() === lastName.toLowerCase();
+        const sameBirthDate = patient.dateOfBirth === dateOfBirth;
+
+        if (sameFirstName && sameLastName && sameBirthDate) {
+            return patient;
+        }
+    }
+    return null;
+}
+
+/**
+ * Adds the sample patients to a new copy of the list, skipping any already there (same name and dob).
+ * Returns the new list, the counter and how many were added and skipped
+ */
+function addSamplePatients(patientList, samples, nextPatientNumber, now) {
+    const updatedList = patientList.slice();
+    let patientNumber = nextPatientNumber;
+    let addedCount = 0;
+    let skippedCount = 0;
+
+    for (const sample of samples) {
+        const existingPatient = findPatientByNameAndBirthDate(updatedList, sample.firstName, sample.lastName, sample.dateOfBirth);
+
+        if (existingPatient === null) {
+            updatedList.push(createPatient(sample, patientNumber, now));
+            patientNumber += 1;
+            addedCount += 1;
+        } else {
+            skippedCount += 1;
+        }
+    }
+
+    return {
+        patients: updatedList,
+        nextPatientNumber: patientNumber,
+        addedCount: addedCount,
+        skippedCount: skippedCount
+    };
+}
+
 /**
  * Finds where a patient is in the list by id, -1 if they're not there.
  * Stops at the first match

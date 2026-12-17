@@ -25,6 +25,18 @@ const sortColumns = [
     { key: "bmi", label: "BMI", heading: document.getElementById("bmiHeading"), button: document.getElementById("sortByBmi") }
 ];
 
+// eight made up sample patients, written like form values so createPatient can use them
+// mobiles are from Ofcom's drama range and emails use example.com
+const samplePatientDetails = [
+    { firstName: "Isla", lastName: "MacLeod", dateOfBirth: "1968-04-12", sex: "Female", height: "165", weight: "72.5", mobile: "07700900001", email: "isla.macleod@example.com", healthInfo: "Mild asthma. Uses a reliever inhaler when needed." },
+    { firstName: "Callum", lastName: "Fraser", dateOfBirth: "1991-09-03", sex: "Male", height: "180", weight: "77", mobile: "07700900002", email: "callum.fraser@example.com", healthInfo: "" },
+    { firstName: "Ailsa", lastName: "Grant", dateOfBirth: "1957-01-22", sex: "Female", height: "158", weight: "49", mobile: "07700900003", email: "ailsa.grant@example.com", healthInfo: "" },
+    { firstName: "Rory", lastName: "Campbell", dateOfBirth: "1979-06-30", sex: "Male", height: "175", weight: "98", mobile: "07700900004", email: "rory.campbell@example.com", healthInfo: "" },
+    { firstName: "Morag", lastName: "Stewart", dateOfBirth: "1972-11-02", sex: "Female", height: "162", weight: "47", mobile: "07700900005", email: "morag.stewart@example.com", healthInfo: "" },
+    { firstName: "Euan", lastName: "Robertson", dateOfBirth: "2014-03-15", sex: "Male", height: "152", weight: "41", mobile: "07700900006", email: "euan.robertson@example.com", healthInfo: "" },
+    { firstName: "Kirsty", lastName: "Murray", dateOfBirth: "1985-08-19", sex: "Female", height: "170", weight: "68", mobile: "07700900007", email: "kirsty.murray@example.com", healthInfo: "" },
+    { firstName: "Fiona", lastName: "Reid", dateOfBirth: "1961-05-07", sex: "Female", height: "160", weight: "81", mobile: "07700900008", email: "fiona.reid@example.com", healthInfo: "" }
+];
 
 // state
 const savedData = loadPatientsFromLocalStorage();
@@ -302,6 +314,40 @@ function deletePatient(patientId) {
     }
 }
 
+/** adds the sample patients to any that are already there, prepare, save, accept */
+function loadSamplePatients() {
+    // 1. prepare (nobody existing gets replaced, samples already here are skipped)
+    const result = addSamplePatients(patients, samplePatientDetails, nextPatientNumber, new Date());
+
+    if (result.addedCount === 0) {
+        showMessage("All the sample patients are already here.", "success");
+        return;
+    }
+
+    // 2. save
+    const saved = savePatientsToLocalStorage(result.patients, result.nextPatientNumber);
+
+    // 3. only accept it if it saved
+    if (saved) {
+        patients = result.patients;
+        nextPatientNumber = result.nextPatientNumber;
+        refreshList();
+
+        let message = `${result.addedCount} sample patients added.`;
+        if (result.addedCount === 1) {
+            message = "1 sample patient added.";
+        }
+        if (result.skippedCount === 1) {
+            message = `${message} 1 was already here.`;
+        } else if (result.skippedCount > 1) {
+            message = `${message} ${result.skippedCount} were already here.`;
+        }
+        showMessage(message, "success");
+    } else {
+        showMessage("Couldn't save to this browser, so nothing was changed. Please try again.", "error");
+    }
+}
+
 /** redraws the page from the current state */
 function refreshList() {
     const today = new Date();
@@ -338,6 +384,10 @@ clearFiltersButton.addEventListener("click", function () {
 noMatchesClearButton.addEventListener("click", function () {
     clearFilters();
     searchInput.focus();
+});
+
+loadSamplesButton.addEventListener("click", function () {
+    loadSamplePatients();
 });
 
 for (const column of sortColumns) {
