@@ -348,6 +348,40 @@ function loadSamplePatients() {
     }
 }
 
+/** deletes every patient once they confirm, counter is kept so ids never get reused */
+function clearAllData() {
+    if (patients.length === 0) {
+        showMessage("There are no patient records to delete.", "success");
+        return;
+    }
+
+    let recordWord = "records";
+    if (patients.length === 1) {
+        recordWord = "record";
+    }
+
+    openConfirmDialog({
+        title: "Delete all patient records?",
+        message: `This permanently deletes all ${patients.length} patient ${recordWord} saved in this browser.`,
+        confirmLabel: "Delete all records"
+    }, function () {
+        // 1. prepare an empty list but keep the counter
+        const proposedPatients = [];
+
+        // 2. save
+        const saved = savePatientsToLocalStorage(proposedPatients, nextPatientNumber);
+
+        // 3. only accept it if it saved
+        if (saved) {
+            patients = proposedPatients;
+            refreshList();
+            showMessage(`All patient records deleted. New patients will start from ${createPatientId(nextPatientNumber)}.`, "success");
+        } else {
+            showMessage("Couldn't save to this browser, so nothing was changed. Please try again.", "error");
+        }
+    });
+}
+
 /** redraws the page from the current state */
 function refreshList() {
     const today = new Date();
@@ -388,6 +422,10 @@ noMatchesClearButton.addEventListener("click", function () {
 
 loadSamplesButton.addEventListener("click", function () {
     loadSamplePatients();
+});
+
+clearAllButton.addEventListener("click", function () {
+    clearAllData();
 });
 
 for (const column of sortColumns) {
