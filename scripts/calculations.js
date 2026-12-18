@@ -72,3 +72,70 @@ function getBmiCategory(bmi) {
     }
 }
 
+/**
+ * Works out all the stats in one loop with running totals.
+ * Averages use the full bmi and only get rounded when shown, they're null if nobody of that sex so no NaN
+ */
+function calculateStatistics(patientList, today) {
+    let femaleCount = 0;
+    let maleCount = 0;
+    let femaleBmiTotal = 0;
+    let maleBmiTotal = 0;
+    let femalesAged50Plus = 0;
+    let underweightCount = 0;
+    let normalCount = 0;
+    let overweightCount = 0;
+    let obeseCount = 0;
+
+    for (const patient of patientList) {
+        const bmi = calculateBmi(patient.heightCm, patient.weightKg);
+        const category = getBmiCategory(bmi);
+
+        // count each patient in their bmi category
+        if (category === "Underweight") {
+            underweightCount += 1;
+        } else if (category === "Normal") {
+            normalCount += 1;
+        } else if (category === "Overweight") {
+            overweightCount += 1;
+        } else {
+            obeseCount += 1;
+        }
+
+        // running totals for average bmi by sex
+        if (patient.sex === "Female") {
+            femaleCount += 1;
+            femaleBmiTotal += bmi;
+
+            if (calculateAge(patient.dateOfBirth, today) >= 50) {
+                femalesAged50Plus += 1;
+            }
+        } else {
+            maleCount += 1;
+            maleBmiTotal += bmi;
+        }
+    }
+
+    let averageBmiFemale = null;
+    if (femaleCount > 0) {
+        averageBmiFemale = femaleBmiTotal / femaleCount;
+    }
+
+    let averageBmiMale = null;
+    if (maleCount > 0) {
+        averageBmiMale = maleBmiTotal / maleCount;
+    }
+
+    return {
+        totalPatients: patientList.length,
+        femaleCount: femaleCount,
+        maleCount: maleCount,
+        averageBmiFemale: averageBmiFemale,
+        averageBmiMale: averageBmiMale,
+        femalesAged50Plus: femalesAged50Plus,
+        underweightCount: underweightCount,
+        normalCount: normalCount,
+        overweightCount: overweightCount,
+        obeseCount: obeseCount
+    };
+}
