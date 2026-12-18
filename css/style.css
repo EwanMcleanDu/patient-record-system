@@ -816,6 +816,104 @@ textarea {
     color: var(--text-muted);
 }
 
+/* statistics page */
+.stats-page {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.stat-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.stat-card {
+    flex: 1 1 220px;
+    padding: 20px;
+}
+
+.stat-label {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: #3E4F5C;
+}
+
+.stat-value {
+    margin: 6px 0 0;
+    font-size: 40px;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.stat-note {
+    margin: 6px 0 0;
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+.empty-text {
+    margin: 0 0 14px;
+    color: var(--text-muted);
+}
+
+.category-list {
+    list-style: none;
+    margin: 18px 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.category-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.category-label {
+    flex: 0 0 110px;
+    font-weight: 600;
+}
+
+.category-track {
+    flex: 1 1 auto;
+    height: 28px;
+    border-radius: 6px;
+    background: #EEF1F4;
+}
+
+.category-bar {
+    display: block;
+    height: 28px;
+    border-radius: 6px;
+}
+
+.bar-underweight {
+    background: #2A5BD7;
+}
+
+.bar-normal {
+    background: #1E8A4C;
+}
+
+.bar-overweight {
+    background: #C27803;
+}
+
+.bar-obese {
+    background: var(--red);
+}
+
+.category-count {
+    flex: 0 0 76px;
+    text-align: right;
+    font-weight: 700;
+}
+
 /* footer */
 .site-footer {
     max-width: 1280px;
