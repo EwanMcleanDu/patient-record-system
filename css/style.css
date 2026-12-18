@@ -1119,3 +1119,139 @@ textarea {
     }
 }
 
+/* patient table on phones, each row becomes a card under 700px (8 columns is too wide).
+   column names come from css ::before matched with :nth-child, sort headings stay as chips */
+@media (max-width: 699px) {
+    /* cards have their own padding so the box round them doesn't need any */
+    .table-card {
+        padding: 0;
+    }
+
+    .patient-table,
+    .patient-table tbody,
+    .patient-table tr,
+    .patient-table td {
+        display: block;
+    }
+
+    .patient-table caption {
+        display: block;
+        padding: 16px 16px 8px;
+    }
+
+    /* headings, only keep the 4 sort buttons as chips */
+    .patient-table thead {
+        background: none;
+    }
+
+    .patient-table thead tr {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        padding: 0 16px 16px;
+        border-top: 0;
+    }
+
+    .patient-table thead th {
+        padding: 0;
+    }
+
+    .patient-table thead th:nth-child(3),
+    .patient-table thead th:nth-child(5),
+    .patient-table thead th:nth-child(7),
+    .patient-table thead th:nth-child(8) {
+        display: none;
+    }
+
+    .sort-button {
+        gap: 4px;
+        padding: 0 11px;
+        border: 1.5px solid var(--border-strong);
+        border-radius: 999px;
+        background: var(--card);
+        font-size: 14px;
+    }
+
+    .sort-button.sort-active {
+        border-color: var(--teal);
+        background: var(--teal-light);
+    }
+
+    /* each patient is a card with a 2 column grid */
+    .patient-table tbody tr {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px 16px;
+        padding: 16px;
+    }
+
+    .patient-table td {
+        padding: 0;
+    }
+
+    .patient-table .cell-id,
+    .patient-table .cell-name,
+    .patient-table .cell-actions {
+        grid-column: 1 / -1;
+    }
+
+    .patient-table .cell-id {
+        font-size: 14px;
+        color: var(--text-muted);
+    }
+
+    .patient-table .cell-name {
+        margin-top: -8px;
+        font-size: 18px;
+        font-weight: 700;
+    }
+
+    /* column name above each value */
+    .patient-table tbody td:nth-child(3)::before,
+    .patient-table tbody td:nth-child(4)::before,
+    .patient-table tbody td:nth-child(5)::before,
+    .patient-table tbody td:nth-child(6)::before,
+    .patient-table tbody td:nth-child(7)::before {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text-muted);
+    }
+
+    .patient-table tbody td:nth-child(3)::before {
+        content: "Date of birth";
+    }
+
+    .patient-table tbody td:nth-child(4)::before {
+        content: "Age";
+    }
+
+    .patient-table tbody td:nth-child(5)::before {
+        content: "Sex";
+    }
+
+    .patient-table tbody td:nth-child(6)::before {
+        content: "BMI";
+    }
+
+    .patient-table tbody td:nth-child(7)::before {
+        content: "Category";
+    }
+
+    /* view, edit and delete are full width and at least 44px tall */
+    .patient-table .cell-actions {
+        display: flex;
+        gap: 8px;
+        padding-top: 4px;
+    }
+
+    .cell-actions .button {
+        flex: 1;
+        min-height: 44px;
+    }
+
+    .cell-actions .button + .button {
+        margin-left: 0;
+    }
+}
+
