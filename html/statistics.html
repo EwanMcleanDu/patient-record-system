@@ -6,6 +6,10 @@
     <title>Statistics | Patient Record System</title>
     <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../css/style.css">
+    <script src="../scripts/storage.js" defer></script>
+    <script src="../scripts/calculations.js" defer></script>
+    <script src="../scripts/display.js" defer></script>
+    <script src="../scripts/statistics-page.js" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to main content</a>
@@ -34,6 +38,42 @@
             <div id="statusMessage" class="status" role="status"></div>
             <h1>Statistics</h1>
             <p class="page-intro" id="statsIntro"></p>
+        </div>
+
+        <section id="statsEmpty" class="card" hidden>
+            <p class="empty-text">Statistics will appear once you've added a patient.</p>
+            <a class="button" href="patient-form.html">Add patient</a>
+        </section>
+
+        <div id="statsContent" class="stats-page" hidden>
+            <div class="stat-cards">
+                <section class="card stat-card" aria-labelledby="statTotalLabel">
+                    <h2 class="stat-label" id="statTotalLabel">Total patients</h2>
+                    <p class="stat-value" id="statTotal"></p>
+                    <p class="stat-note" id="statSexSplit"></p>
+                </section>
+                <section class="card stat-card" aria-labelledby="statAverageFemaleLabel">
+                    <h2 class="stat-label" id="statAverageFemaleLabel">Average BMI (female)</h2>
+                    <p class="stat-value" id="statAverageFemale"></p>
+                    <p class="stat-note" id="statAverageFemaleNote"></p>
+                </section>
+                <section class="card stat-card" aria-labelledby="statAverageMaleLabel">
+                    <h2 class="stat-label" id="statAverageMaleLabel">Average BMI (male)</h2>
+                    <p class="stat-value" id="statAverageMale"></p>
+                    <p class="stat-note" id="statAverageMaleNote"></p>
+                </section>
+                <section class="card stat-card" aria-labelledby="statFemales50Label">
+                    <h2 class="stat-label" id="statFemales50Label">Female patients aged 50+</h2>
+                    <p class="stat-value" id="statFemales50"></p>
+                    <p class="stat-note" id="statFemales50Note"></p>
+                </section>
+            </div>
+
+            <section class="card" aria-labelledby="categoryHeading">
+                <h2 id="categoryHeading">Patients by BMI category</h2>
+                <p class="help-small">Uses the adult BMI bands set out in the brief. Each patient is counted using their exact BMI.</p>
+                <ul class="category-list" id="categoryList"></ul>
+            </section>
         </div>
     </main>
 
