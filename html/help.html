@@ -45,6 +45,39 @@
                     <p class="note"><strong>Load sample patients</strong> adds 8 made-up patients alongside any you already have. It never replaces or changes existing records, and it skips any sample patient who's already there, so choosing it twice won't create copies.</p>
                     <p class="back-to-top"><a href="#top">Back to the top</a></p>
                 </section>
+                <section class="card" id="adding" aria-labelledby="hAdding">
+                    <h2 id="hAdding">2. Adding a patient</h2>
+                    <ol class="steps">
+                        <li>Choose <strong>Add patient</strong> in the menu, or the <strong>Add patient</strong> button on the Patients page.</li>
+                        <li>Fill in every field. Only <strong>Health information</strong> is optional.</li>
+                        <li>Choose <strong>Add patient</strong> at the bottom of the form.</li>
+                        <li>If something needs fixing, a box at the top lists each problem. Select a problem to jump to that field, correct it, then choose <strong>Add patient</strong> again.</li>
+                        <li>When the patient is saved, their details page opens with a confirmation message. They're given an ID automatically, such as P0010.</li>
+                    </ol>
+                    <p class="note">Typing in the form doesn't save anything on its own. A patient is only saved when you choose <strong>Add patient</strong> and there are no problems left.</p>
+
+                    <h3>What each field accepts</h3>
+                    <div class="table-wrapper help-table-wrapper">
+                        <table class="help-table">
+                            <thead>
+                                <tr><th scope="col">Field</th><th scope="col">What's accepted</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><th scope="row">First name</th><td>2 to 20 characters. Letters, spaces, hyphens and apostrophes, for example O'Neill or Mary-Jane. It must start and end with a letter.</td></tr>
+                                <tr><th scope="row">Last name</th><td>2 to 30 characters, same rules as first name.</td></tr>
+                                <tr><th scope="row">Date of birth</th><td>A real date, not in the future, giving an age from 0 to 120.</td></tr>
+                                <tr><th scope="row">Sex</th><td>Female or Male.</td></tr>
+                                <tr><th scope="row">Height (cm)</th><td>30 to 200. Decimals are fine.</td></tr>
+                                <tr><th scope="row">Weight (kg)</th><td>1 to 200. Decimals are fine.</td></tr>
+                                <tr><th scope="row">Mobile number</th><td>11 digits starting 07. Spaces are fine, for example 07700 900123; they're removed when the patient is saved.</td></tr>
+                                <tr><th scope="row">Email address</th><td>An address like name@example.com, with no spaces.</td></tr>
+                                <tr><th scope="row">Health information</th><td>Optional. Any length.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="help-small">The form also shows a hint under fields with a set format, and explains any problem right next to the field.</p>
+                    <p class="back-to-top"><a href="#top">Back to the top</a></p>
+                </section>
             </div>
         </div>
     </main>
