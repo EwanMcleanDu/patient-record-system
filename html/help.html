@@ -123,6 +123,39 @@
                     <p class="note note-danger">There's no undo. A deleted record can't be brought back, and its ID is never given to another patient.</p>
                     <p class="back-to-top"><a href="#top">Back to the top</a></p>
                 </section>
+                <section class="card" id="statistics-help" aria-labelledby="hStats">
+                    <h2 id="hStats">5. Understanding statistics</h2>
+                    <p>The <strong>Statistics</strong> page shows:</p>
+                    <ul>
+                        <li>the total number of patients</li>
+                        <li>the average BMI of female patients and of male patients</li>
+                        <li>how many patients are in each BMI category</li>
+                        <li>how many female patients are aged 50 or over.</li>
+                    </ul>
+                    <p>Statistics always cover every saved patient. Searching or filtering on the Patients page doesn't change them. If there are no male (or female) patients yet, you'll see "None yet" and "No male patients yet" instead of an average.</p>
+
+                    <h3>How age and BMI are worked out</h3>
+                    <ul>
+                        <li>Age comes from the date of birth and is worked out each time it's shown, so it's always current.</li>
+                        <li>BMI is weight in kilograms divided by height in metres, squared.</li>
+                    </ul>
+                    <div class="table-wrapper help-table-wrapper help-table-narrow">
+                        <table class="help-table">
+                            <thead>
+                                <tr><th scope="col">BMI</th><th scope="col">Category</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Below 18.5</td><td>Underweight</td></tr>
+                                <tr><td>18.5 to 24.9</td><td>Normal</td></tr>
+                                <tr><td>25.0 to 29.9</td><td>Overweight</td></tr>
+                                <tr><td>30.0 and above</td><td>Obese</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="note"><strong>About rounding:</strong> BMI is shown to one decimal place, but the category and the averages use the exact figure. For example, a BMI of 18.46 is shown as 18.5 but counts as Underweight, because 18.46 is below 18.5.</p>
+                    <p class="help-small">These are adult BMI categories. This demo applies them to everyone, including children.</p>
+                    <p class="back-to-top"><a href="#top">Back to the top</a></p>
+                </section>
             </div>
         </div>
     </main>
