@@ -35,7 +35,7 @@ To try it with example data, choose **Load sample patients** on the Patients pag
 - Each page loads the saved records from Local Storage when it opens, so the stored data is always the single source of truth.
 - All patients and the ID counter are saved together under one key, `patientRecordSystem`.
 - Every change is prepared on a copy and only kept if the save works, so a failed save changes nothing.
-- Age, BMI and BMI category are worked out when shown, never stored. BMI is only rounded for display.
+- Age, BMI and BMI category are worked out when shown, never stored. BMI is shown to one decimal place, and the category uses that rounded figure.
 - Patient IDs (P0001, P0002...) are never reused, even after deleting or clearing all data.
 - If saved data can't be read, it's kept as a backup and never written over.
 

@@ -58,14 +58,17 @@ function calculateBmi(heightCm, weightKg) {
 
 /**
  * Gets the bmi category from the brief, checked in order.
+ * Uses the bmi rounded to 1 decimal place, the same as what's shown, so 24.96 shows as 25.0 and is Overweight
  * Uses < 25 and < 30 so something like 24.95 still gets a category
  */
 function getBmiCategory(bmi) {
-    if (bmi < 18.5) {
+    const roundedBmi = Number(bmi.toFixed(1));
+
+    if (roundedBmi < 18.5) {
         return "Underweight";
-    } else if (bmi < 25) {
+    } else if (roundedBmi < 25) {
         return "Normal";
-    } else if (bmi < 30) {
+    } else if (roundedBmi < 30) {
         return "Overweight";
     } else {
         return "Obese";
